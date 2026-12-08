@@ -3,6 +3,7 @@
 
 
 #include<png.h>
+#include"file_handler.h"
 #include<libswscale/swscale.h>
 #include <libavutil/frame.h>
 
@@ -10,7 +11,7 @@ struct RGB {
     uint8_t r;
     uint8_t g;
     uint8_t b;
-} RGB;
+};
 
 typedef struct PixelColumn{
     double r_sum;
