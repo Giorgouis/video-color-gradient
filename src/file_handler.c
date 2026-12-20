@@ -141,3 +141,11 @@ int read_frame(Stream *s){
     }
 }
 
+void free_stream(Stream *s){
+    avcodec_free_context(&s->codec_ctx);
+    av_packet_free(&s->pkt);
+    av_frame_free(&s->frame);
+    av_frame_free(&s->rgb_frame);
+    sws_freeContext(s->sws_ctx);
+    avformat_close_input(&s->fmt_ctx);
+}

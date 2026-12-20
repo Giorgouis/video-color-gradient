@@ -42,5 +42,6 @@ int next_packet(Stream *s);
 int send_packet(Stream *s);
 int read_packet(Stream *s);
 int read_frame(Stream *s);
+void free_stream(Stream *s);
 
 #endif // FILE_HANDLER_G_H

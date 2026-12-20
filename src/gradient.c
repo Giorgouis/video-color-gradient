@@ -40,14 +40,14 @@ int create_png(PngFile *p, const char *filename, uint32_t width, uint32_t height
     return 0;
 }
 
-int png_write_colour_row(PngFile *p, uint8_t r, uint8_t g, uint8_t b){
+int png_write_colour_row(PngFile *p, const struct RGB *rgb){
     png_bytep row = malloc(p->width * 3);
     if (!row) return -1;
 
     for (uint32_t x = 0; x < p->width; x++){
-        row[x * 3 + 0] = r;
-        row[x * 3 + 1] = g;
-        row[x * 3 + 2] = b;
+        row[x * 3 + 0] = rgb->r;
+        row[x * 3 + 1] = rgb->g;
+        row[x * 3 + 2] = rgb->b;
     }
 
     png_write_row(p->png, row);

@@ -16,7 +16,7 @@ typedef struct{
 
 int create_png(PngFile *p, const char *filename, uint32_t width, uint32_t height);
 
-int png_write_colour_row(PngFile *p, uint8_t r, uint8_t g, uint8_t b);
+int png_write_colour_row(PngFile *p, const struct RGB *rgb);
 
 void png_close(PngFile *p);
 
